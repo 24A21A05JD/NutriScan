@@ -80,10 +80,10 @@ If no food is visible return {{"items":[]}}.
 async def scan(image: UploadFile = File(...), uid: str = Depends(user)):
     raw = await image.read()
 
-    if len(raw) > 5_000_000 or image.content_type not in (
+    if len(raw) > 20_000_000 or image.content_type not in (
         "image/jpeg", "image/png", "image/webp"
     ):
-        raise HTTPException(400, "Send a JPEG/PNG/WebP under 5 MB")
+        raise HTTPException(400, "Send a JPEG/PNG/WebP under 20 MB")
 
     try:
         response = ai.models.generate_content(
